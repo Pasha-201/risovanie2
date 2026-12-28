@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Калька — срисовывай с телефона</title>
+<meta name="claude:search" content="Приложение для срисовывания картинок с телефона: через камеру с полупрозрачным наложением или как световой стол. Можно загружать свои фото, менять прозрачность, делать контур и хранить снимки в архиве.">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f0f4;--card:#fff;--ink:#152a4a;--mut:#5a6d88;--line:#b9d2e0;--red:#d9364c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101b2e;--card:#1a2942;--ink:#e6eef8;--mut:#9db0ca;--line:#31486a;--red:#ff6478}}
+:root[data-theme=dark]{--bg:#101b2e;--card:#1a2942;--ink:#e6eef8;--mut:#9db0ca;--line:#31486a;--red:#ff6478}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 28px;color:var(--ink);font:16px/1.45 Onest,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px 40px;background:var(--bg);min-height:100vh}
+h1{font:700 32px Unbounded,sans-serif;margin:0 0 4px}
+p{margin:0 0 14px;color:var(--mut)}
+button,.btn{font:600 15px Onest,sans-serif;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;padding:10px 14px;cursor:pointer}
+.on{background:var(--ink);color:var(--card)}
+.btn{display:block;text-align:center;background:var(--red);border-color:var(--red);color:#fff;margin-bottom:16px}
+nav{display:flex;gap:8px;margin-bottom:14px}nav button{flex:1}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);padding:8px;position:relative}
+figure img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block;cursor:pointer}
+figcaption{font-size:14px;margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:4px}
+figcaption button{padding:2px 8px;font-size:13px;border-width:1px}
+#stage{position:fixed;inset:0;background:#fff;overflow:hidden;touch-action:none;z-index:5}
+#stage[hidden]{display:none}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pic{position:absolute;left:50%;top:50%;width:90%;max-height:80%;object-fit:contain;pointer-events:none;user-select:none}
+.bar{position:absolute;left:0;right:0;background:var(--card);padding:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.bar button{padding:8px 10px;font-size:14px}
+#top{top:0;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+#bot{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+label{display:flex;gap:10px;width:100%;align-items:center;font-size:14px}
+input[type=range]{flex:1;accent-color:var(--red);height:32px}
+#unlock{position:absolute;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));opacity:.55}
+#grid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#d9364c88 1px,transparent 1px) center/100% 60px,linear-gradient(90deg,#d9364c88 1px,transparent 1px) center/60px 100%}
+[hidden]{display:none!important}
+.sub{display:flex;flex-wrap:wrap;gap:6px;width:100%;justify-content:center}
+#msg{width:100%;text-align:center;font-size:14px;color:var(--red)}
+</style>
+</head>
+<body>
+<main style="position:relative">
+<details style="position:absolute;right:16px;top:20px;z-index:2;text-align:right"><summary aria-label="Меню" style="list-style:none;cursor:pointer;font-size:30px;padding:0 10px">⋮</summary>
+<div style="background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:10px"><a href="https://t.me/share/url?url=https%3A%2F%2Fclaude.ai%2Fartifact%2FVN1Apm1zigYWe8jCjbfHjH&text=%D0%9A%D0%B0%D0%BB%D1%8C%D0%BA%D0%B0%20%E2%80%94%20%D1%81%D1%80%D0%B8%D1%81%D0%BE%D0%B2%D1%8B%D0%B2%D0%B0%D0%B9%20%D1%81%20%D1%82%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%D0%B0" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600">Переслать в Telegram</a><input aria-label="Ссылка на приложение" readonly value="https://claude.ai/artifact/VN1Apm1zigYWe8jCjbfHjH" onfocus="this.select()" style="font-size:12px;width:220px"></div></details>
+<h1><svg width="40" height="40" viewBox="0 0 200 200" style="vertical-align:-6px;margin-right:10px;border-radius:9px" aria-hidden="true"><rect width="200" height="200" fill="#152a4a"/><rect x="38" y="34" width="112" height="132" rx="10" fill="#fff" transform="rotate(-7 94 100)"/><rect x="50" y="34" width="112" height="132" rx="10" fill="#bfe0f0" opacity=".75" transform="rotate(6 106 100)"/><path d="M66 88L62 52L86 68Q100 63 114 68L138 52L134 88Q146 130 100 134Q54 130 66 88ZM83 93v4M117 93v4M94 107l6 5 6-5" fill="none" stroke="#152a4a" stroke-width="7" stroke-linejoin="round"/><path d="M116 130l22-28 40-40 17 17-40 40z" fill="#d9364c"/></svg>Калька</h1>
+<p>Выбери картинку и срисовывай: через камеру или положив бумагу прямо на экран.</p>
+<label class="btn">Загрузить свою картинку<input id="file" type="file" accept="image/*" multiple hidden></label>
+<form id="idea" style="margin-bottom:16px" hidden><p>ИИ придумает рисунок и разложит его на этапы.</p><input id="ideaQ" aria-label="Что нарисовать" placeholder="Сделай по этапам свою идею" style="width:100%;font:inherit;padding:10px;margin-bottom:8px"><button id="ideaB">Нарисуй по этапам</button><div id="ideaS" role="status" style="margin-top:8px"></div></form>
+<p id="noai">ИИ-помощник работает, когда «Калька» открыта по ссылке в Claude. В скачанном файле его нет.</p>
+<nav><button id="tabG" class="on">Картинки</button><button id="tabA">Архив</button></nav>
+<p id="note"></p>
+<div id="list"></div>
+</main>
+<div id="stage" hidden>
+<video id="vid" playsinline muted hidden></video>
+<img id="pic" alt="Картинка для срисовывания" draggable="false">
+<div id="grid" hidden></div>
+<div class="bar" id="top">
+<button id="back">Назад</button><button id="mLight" class="on">На экране</button><button id="mCam">Камера</button><button id="shot" hidden>Сделать снимок</button>
+<div id="msg"></div>
+</div>
+<div class="bar" id="bot">
+<label>Видимость<input id="op" type="range" min="5" max="100" value="100"><output id="opv">100%</output></label>
+<div class="sub" id="lines" hidden><label>Детали<input id="det" type="range" min="10" max="100" value="70"></label><label>Толщина<input id="thick" type="range" min="1" max="5" value="2"></label></div>
+<button id="edge">Только контур</button><label style="width:auto">Цвет линий<input type="color" id="col" value="#152a4a"></label><button id="aiB" hidden>Спросить ИИ</button><button id="stepB">Этапы</button><button id="gridB">Сетка</button><button id="lock">Закрепить</button><button id="moreB">Ещё</button>
+<div class="sub" id="more" hidden><button id="flip">Отразить</button><button id="reset">По центру</button></div>
+</div>
+<div class="bar" id="steps" style="top:calc(112px + env(safe-area-inset-top,0px));flex-wrap:nowrap;opacity:.94" hidden><button id="prev" aria-label="Предыдущий этап">←</button><div id="stepT" style="flex:1;text-align:center;font-size:14px"></div><button id="next" aria-label="Следующий этап">→</button></div>
+<div id="ai" style="position:absolute;inset:0;z-index:3;background:var(--card);display:flex;flex-direction:column;gap:8px;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))" hidden>
+<button id="aiX">Вернуться к рисунку</button>
+<div id="log" style="flex:1;overflow:auto;white-space:pre-wrap;touch-action:pan-y">Спроси, что добавить в картину, что убрать или как что-то нарисовать.</div>
+<button id="quickQ">Что добавить, а что убрать?</button>
+<button id="lessonB">Урок по этапам с этими идеями</button>
+<form id="form" style="display:flex;gap:6px"><input id="q" aria-label="Вопрос" placeholder="Твой вопрос" style="flex:1;min-width:0;font:inherit;padding:8px"><button>Отправить</button></form>
+</div>
+<button id="unlock" hidden>Держи, чтобы открепить</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const svg=b=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="1000" height="1000" fill="none" stroke="#152a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+b+'</svg>');
+const art=[
+['Котик','<path d="M55 90 L48 35 L80 58 Q100 50 120 58 L152 35 L145 90 Q160 135 100 145 Q40 135 55 90Z"/><circle cx="78" cy="94" r="8"/><circle cx="122" cy="94" r="8"/><path d="M94 110h12l-6 7zM100 117q-6 12-16 4M100 117q6 12 16 4M60 112L20 106M60 122L24 132M140 112l40-6M140 122l36 10M70 140q-12 30 0 45h60q12-15 0-45"/>'],
+['Цветок','<circle cx="100" cy="70" r="18"/><path d="M90 55C70 5 130 5 110 55M117 64C165 40 170 100 116 79M108 87C135 135 65 135 92 87M84 79C30 100 35 40 83 64M100 115V190M100 160Q60 165 50 135Q90 130 100 160M100 175Q140 180 155 148Q110 142 100 175"/>'],
+['Ракета','<path d="M100 15Q140 55 130 140H70Q60 55 100 15Z"/><circle cx="100" cy="75" r="17"/><circle cx="100" cy="75" r="11"/><path d="M71 100L42 140V165L72 145M129 100l29 40v25l-30-20M80 140v12h40v-12M85 155q-5 20 15 35q20-15 15-35M30 40v14M23 47h14M170 70v14M163 77h14"/>'],
+['Бабочка','<path d="M100 60C60 0 0 30 30 85Q45 105 90 100C30 110 40 185 75 170Q95 155 100 115C105 155 125 170 125 170C160 185 170 110 110 100Q155 105 170 85C200 30 140 0 100 60M100 55v100M100 55Q90 30 75 22M100 55q10-25 25-33"/><circle cx="55" cy="60" r="13"/><circle cx="145" cy="60" r="13"/><circle cx="70" cy="140" r="9"/><circle cx="130" cy="140" r="9"/>'],
+['Рыбка','<path d="M30 100Q80 40 145 100Q80 160 30 100ZM145 100l40-35q-12 35 0 70zM75 70q20-35 45 0M80 130q15 25 35 2M75 75q18 25 0 50M100 85q10 8 0 16M115 100q10 8 0 16"/><circle cx="55" cy="90" r="7"/><circle cx="25" cy="55" r="6"/><circle cx="38" cy="35" r="9"/>'],
+['Домик в горах','<path d="M10 140L60 60l30 45M80 90l40-60 70 110M108 48l12 12 12-14M10 170h180M55 170v-50l35-30 35 30v50M80 170v-28h20v28M62 130h14v12H62zM112 102V88h9v22M160 170v-20M145 150l15-30 15 30z"/><circle cx="165" cy="40" r="14"/>']
+,['Сова','<path d="M50 60L45 20l35 20q20-8 40 0l35-20-5 40q25 50 0 100-50 40-100 0-25-50 0-100zM93 92l7 16 7-16zM55 110q-5 45 25 60M145 110q5 45-25 60M80 130l8 8 8-8M104 130l8 8 8-8M92 148l8 8 8-8M75 180v12M85 182v12M115 182v12M125 180v12"/><circle cx="73" cy="75" r="22"/><circle cx="127" cy="75" r="22"/><circle cx="73" cy="75" r="9"/><circle cx="127" cy="75" r="9"/>'],
+['Мандала','<circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="55"/><circle cx="100" cy="100" r="14"/>'+Array.from({length:12},(_,i)=>'<g transform="rotate('+i*30+' 100 100)"><path d="M100 86Q85 65 100 45Q115 65 100 86M100 45Q70 30 100 8Q130 30 100 45M100 38L92 27l8-10 8 10z"/><circle cx="122" cy="23" r="5"/></g>').join('')]
+].map((a,n)=>({name:a[0]+' · '+['легко','средне','легко','средне','средне','средне','сложно','сложно'][n],key:a[0],body:a[1],src:svg(a[1])}));
+
+let tab='G',mem=[],dbp=new Promise(r=>{try{const q=indexedDB.open('kalka',1);q.onupgradeneeded=()=>q.result.createObjectStore('p',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const run=async(mode,fn)=>{const d=await dbp;if(!d)return null;return new Promise((ok,no)=>{const t=d.transaction('p',mode),q=fn(t.objectStore('p'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+async function add(blob,name){const it={id:Date.now()+Math.random(),name,blob};try{if(await run('readwrite',s=>s.put(it))===null)throw 0}catch(e){mem.push(it);$('note').textContent='Не получилось сохранить надолго: фото пропадёт после закрытия страницы.'}}
+async function render(){
+  const l=$('list');l.textContent='';
+  $('tabG').className=tab=='G'?'on':'';$('tabA').className=tab=='A'?'on':'';
+  let items=art;
+  if(tab=='A'){let s=[];try{s=await run('readonly',s=>s.getAll())||[]}catch(e){}
+    items=s.concat(mem).reverse().map(i=>({...i,src:URL.createObjectURL(i.blob)}));
+    if(!items.length){l.innerHTML='<p>Тут пока пусто. Загрузи картинку или сделай снимок рисунка.</p>';return}}
+  l.textContent='';
+  for(const i of items){
+    const f=document.createElement('figure'),im=new Image(),c=document.createElement('figcaption'),n=document.createElement('span');
+    im.src=i.src;im.alt=i.name;im.onclick=()=>open(i.src,i.id||i.key);n.textContent=i.name;c.append(n);
+    if(i.id){const b=document.createElement('button');b.textContent='Удалить';b.onclick=async()=>{if(b.textContent=='Удалить'){b.textContent='Точно?';return}mem=mem.filter(m=>m.id!==i.id);try{await run('readwrite',s=>s.delete(i.id))}catch(e){}render()};c.append(b)}
+    f.append(im,c);l.append(f)}
+}
+$('tabG').onclick=()=>{tab='G';render()};$('tabA').onclick=()=>{tab='A';render()};
+$('file').onchange=async e=>{for(const f of e.target.files)await add(f,'Моё фото');e.target.value='';tab='A';render()};
+
+let T,orig,edged=false,locked=false,stream=null,wake=null;
+const pic=$('pic');
+let key;
+const save=()=>{try{localStorage.setItem('pos:'+key,JSON.stringify(T))}catch(e){}};
+const draw=()=>{pic.style.transform=`translate(-50%,-50%) translate(${T.x}px,${T.y}px) rotate(${T.r}rad) scale(${T.s*T.f},${T.s})`};
+const opacity=v=>{$('op').value=v;pic.style.opacity=v/100;$('opv').textContent=v+'%'};
+const reset=()=>{T={x:0,y:0,r:0,s:1,f:1};draw()};
+async function open(src,k){stepsOff();orig=src;key=k;edged=false;$('edge').className='';$('lines').hidden=true;pic.src=view();hist=[];$('log').textContent='Спроси, что добавить в картину, что убрать или как что-то нарисовать.';reset();try{const s=JSON.parse(localStorage.getItem('pos:'+key));if(s){T=s;draw()}}catch(e){}opacity(100);$('stage').hidden=false;$('msg').textContent='';try{wake=await navigator.wakeLock.request('screen')}catch(e){}}
+function stopCam(){stream&&stream.getTracks().forEach(t=>t.stop());stream=null;$('vid').hidden=true;$('shot').hidden=true;$('mCam').className='';$('mLight').className='on'}
+$('back').onclick=()=>{stopCam();$('stage').hidden=true;wake&&wake.release();render()};
+$('mLight').onclick=()=>{stopCam();opacity(100);$('msg').textContent=''};
+$('mCam').onclick=async()=>{
+  if(stream)return;
+  try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    if($('stage').hidden){s.getTracks().forEach(t=>t.stop());return}
+    stream=s;const v=$('vid');v.srcObject=s;v.hidden=false;v.play();$('shot').hidden=false;$('mCam').className='on';$('mLight').className='';opacity(50);$('msg').textContent=''}
+  catch(e){$('msg').textContent='Камера здесь недоступна. Открой эту страницу в браузере телефона (Chrome или Safari) и разреши камеру.'}
+};
+$('shot').onclick=()=>{const v=$('vid'),c=document.createElement('canvas');if(!v.videoWidth)return;c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(async b=>{await add(b,'Снимок');$('msg').textContent='Снимок сохранён в архив'},'image/jpeg',.9)};
+$('op').oninput=e=>opacity(+e.target.value);
+$('flip').onclick=()=>{T.f*=-1;draw();save()};$('reset').onclick=()=>{reset();save()};
+$('gridB').onclick=()=>{$('grid').hidden=!$('grid').hidden;$('gridB').className=$('grid').hidden?'':'on'};
+$('moreB').onclick=()=>{$('more').hidden=!$('more').hidden};
+const contour=()=>{
+  const im=new Image();im.onload=()=>{
+    const k=Math.min(1,900/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=h;
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+    const d=x.getImageData(0,0,w,h).data,out=x.createImageData(w,h),g=new Float32Array(w*h);
+    for(let i=0;i<g.length;i++)g[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;
+    for(let y=1;y<h-1;y++)for(let X=1;X<w-1;X++){const i=y*w+X,a=(dx,dy)=>g[i+dx+dy*w];
+      const gx=a(1,-1)+2*a(1,0)+a(1,1)-a(-1,-1)-2*a(-1,0)-a(-1,1),gy=a(-1,1)+2*a(0,1)+a(1,1)-a(-1,-1)-2*a(0,-1)-a(1,-1);
+      out.data[i*4+3]=Math.min(255,Math.max(0,Math.hypot(gx,gy)-(110-$('det').value))*2)}
+    x.putImageData(out,0,0);
+    const r=document.createElement('canvas');r.width=w;r.height=h;const y2=r.getContext('2d'),t=+$('thick').value;
+    for(let dx=0;dx<t;dx++)for(let dy=0;dy<t;dy++)y2.drawImage(c,dx,dy);
+    y2.globalCompositeOperation='source-in';y2.fillStyle=col;y2.fillRect(0,0,w,h);
+    if(edged)pic.src=r.toDataURL()};
+  im.src=orig;
+};
+$('edge').onclick=()=>{stepsOff();edged=!edged;$('edge').className=edged?'on':'';$('lines').hidden=!edged;edged?contour():pic.src=view()};
+$('det').onchange=$('thick').onchange=contour;
+const plan={
+'Котик':[['0','Голова с ушами'],['1,2','Глаза'],['3-5','Нос и рот'],['6-9','Усы'],['10','Тело']],
+'Цветок':[['0','Круг в середине'],['1-4','Лепестки по одному'],['5','Стебель'],['6,7','Листья']],
+'Ракета':[['0','Корпус'],['1,2','Круглое окно'],['3,4','Крылья по бокам'],['5,6','Сопло и огонь'],['7-10','Звёздочки']],
+'Бабочка':[['0','Крылья одним контуром'],['1-3','Тело и усики'],['4-7','Узоры на крыльях']],
+'Рыбка':[['0','Тело овалом'],['1','Хвост'],['2,3','Плавники'],['4-6','Жабра и чешуя'],['7-9','Глаз и пузырьки']],
+'Домик в горах':[['0-2','Горы и снег'],['3','Линия земли'],['4','Стены и крыша'],['5-7','Дверь, окно, труба'],['8-10','Ёлка и солнце']],
+'Сова':[['0','Тело и ушки'],['11-14','Большие глаза'],['1','Клюв'],['2,3','Крылья'],['4-6','Перышки'],['7-10','Лапки']],
+'Мандала':[['0','Большой круг: начни с центра листа'],['1,2','Два внутренних круга'],['3','12 лепестков, как часы'],['4','Внешние лепестки'],['5','Кончики'],['6','Кружочки между краями']]};
+function pieces(body){
+  const d=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+body+'</svg>','image/svg+xml'),out=[],g=[];
+  const split=e=>e.tagName=='path'?e.getAttribute('d').split(/(?=M)/).map(s=>'<path d="'+s+'"/>'):[new XMLSerializer().serializeToString(e)];
+  for(const e of d.documentElement.children){
+    if(e.tagName!='g'){out.push(...split(e));continue}
+    let n=0;for(const c of e.children)for(const s of split(c)){g[n]=(g[n]||'')+'<g transform="'+e.getAttribute('transform')+'">'+s+'</g>';n++}
+  }
+  return out.concat(g);
+}
+const ids=s=>s.split(',').flatMap(p=>{const[a,b=a]=p.split('-').map(Number);return Array.from({length:b-a+1},(_,i)=>a+i)});
+let frames=[],at=0,job=0,col='#152a4a',hist=[],sample=null,busy=false;
+const view=()=>art.some(a=>a.src===orig)?orig.replaceAll('%23152a4a',encodeURIComponent(col)):orig;
+$('col').onchange=e=>{col=e.target.value;if(!$('steps').hidden){stepsOff();$('stepB').onclick()}else if(edged)contour();else pic.src=view()};
+if(window.claude&&claude.use)claude.use('sample').then(s=>{sample=s;$('aiB').hidden=$('idea').hidden=!s;$('noai').hidden=!!s});
+$('aiB').onclick=()=>{$('ai').hidden=false};$('aiX').onclick=()=>{$('ai').hidden=true};
+const snap=()=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);c.toBlob(ok,'image/jpeg',.85)};im.onerror=no;im.src=view()});
+async function ask(text){
+  if(!sample||busy||!text.trim())return;
+  if(/этап|урок/i.test(text)){lesson(text);return}
+  if(/пришли|покажи|нарисуй|картинку /i.test(text)){picture(text);return}busy=true;const log=$('log'),my=hist,src=orig;
+  log.textContent+='\n\nТы: '+text+'\n\nИИ: ';const out=document.createElement('span');out.textContent='Думаю…';log.append(out);
+  try{
+    const opts={cache:false,onText:({text})=>{out.textContent=text;log.scrollTop=log.scrollHeight}};
+    if((await sample.limits()).images)opts.images=[await snap()];
+    const intro='Ты помощник по рисованию в приложении для срисовывания. Отвечай по-русски, конкретно, как опытный художник: предлагай реалистичные дополнения с учётом света, пропорций и перспективы этой картинки. '+(opts.images?'Приложена картинка, которую человек срисовывает. ':'Картинку ты не видишь. ');
+    const r=await sample([{role:'user',content:intro},{role:'assistant',content:'Хорошо.'},...my,{role:'user',content:text}],opts);
+    if(src===orig){out.textContent=r.text;my.push({role:'user',content:text},{role:'assistant',content:r.text})}
+  }catch(e){out.textContent=e.code=='rate_limited'?'Слишком много запросов, попробуй чуть позже.':'Не получилось получить ответ.'}
+  busy=false;
+}
+$('form').onsubmit=e=>{e.preventDefault();const v=$('q').value;if(!busy){$('q').value='';ask(v)}};
+$('quickQ').onclick=()=>ask('Что добавить в эту картину, а что убрать?');
+function stepsOff(){job++;if(!frames.length&&$('steps').hidden)return;frames=[];$('steps').hidden=true;$('stepB').className='';pic.src=view()}
+const show=()=>{pic.src=frames[at].src;$('stepT').textContent='Этап '+(at+1)+' из '+frames.length+': '+frames[at].text;$('prev').disabled=!at;$('next').disabled=at==frames.length-1};
+$('prev').onclick=()=>{if(at>0){at--;show()}};$('next').onclick=()=>{if(at<frames.length-1){at++;show()}};
+$('stepB').onclick=()=>{
+  if(!$('steps').hidden){stepsOff();return}
+  edged=false;$('edge').className='';$('lines').hidden=true;$('steps').hidden=false;$('stepB').className='on';$('stepT').textContent='Разбираю рисунок…';
+  const a=art.find(a=>a.src===orig),my=++job;
+  if(lessons[key]){frames=lessons[key];at=0;show();return}
+  if(a){const p=pieces(a.body),pick=s=>ids(s).map(i=>p[i]).join('');let done='';
+    frames=plan[a.key].map(([s,text])=>{const now=pick(s),src=svg('<g stroke="#9aa6b8">'+done+'</g><g stroke="'+col+'">'+now+'</g>');done+=now;return{src,text}});at=0;show();return}
+  const im=new Image();im.onload=()=>{if(my!==job)return;frames=auto(im);at=0;if(frames.length)show();else $('stepT').textContent='Не нашёл чётких линий, попробуй фото контрастнее'};im.src=orig;
+};
+function auto(im){
+  const k=Math.min(1,700/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.filter='blur(1px)';x.drawImage(im,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h),m=new Uint8Array(w*h);
+  for(let i=0;i<g.length;i++)g[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;
+  for(let y=2;y<h-2;y++)for(let X=2;X<w-2;X++){const i=y*w+X;if(Math.hypot(g[i+1]-g[i-1],g[i+w]-g[i-w])>18)m[i]=1}
+  const parts=[];
+  for(let i=0;i<m.length;i++){if(!m[i])continue;const q=[i];m[i]=0;
+    for(let n=0;n<q.length;n++)for(const o of[-1,1,-w,w,-w-1,-w+1,w-1,w+1]){const j=q[n]+o;if(m[j]){m[j]=0;q.push(j)}}
+    if(q.length>15)parts.push(q)}
+  if(!parts.length)return[];
+  parts.sort((a,b)=>b.length-a.length);
+  const N=Math.min(parts.length,Math.max(3,Math.min(12,Math.round(Math.log2(parts.length)*1.5)))),total=parts.reduce((s,p)=>s+p.length,0),groups=[[]];let sum=0;
+  parts.forEach((p,i)=>{groups[groups.length-1].push(p);sum+=p.length;if(groups.length<N&&i<parts.length-1&&sum>=total*groups.length/N)groups.push([])});
+  x.filter='none';x.clearRect(0,0,w,h);let prev=[];
+  const paint=(list,col)=>{x.fillStyle=col;for(const p of list)for(const i of p)x.fillRect(i%w,i/w|0,2,2)};
+  return groups.map((gr,n)=>{paint(prev,'#9aa6b8');paint(gr,col);prev=gr;return{src:c.toDataURL(),text:n==0?'Главные контуры':n==groups.length-1?'Мелкие детали':'Добавь линии поменьше'}});
+}
+const lock=v=>{locked=v;$('top').style.display=$('bot').style.display=v?'none':'';$('unlock').hidden=!v};
+$('lock').onclick=()=>lock(true);
+let hold;$('unlock').onpointerdown=()=>hold=setTimeout(()=>lock(false),800);
+$('unlock').onpointerup=$('unlock').onpointerleave=$('unlock').onpointercancel=()=>clearTimeout(hold);
+const P=new Map(),st=$('stage');
+st.onpointerdown=e=>{if(!locked&&!e.target.closest('.bar,button')){st.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY])}};
+st.onpointermove=e=>{
+  if(!P.has(e.pointerId)||locked)return;
+  const before=[...P.values()];P.set(e.pointerId,[e.clientX,e.clientY]);const now=[...P.values()];
+  const mid=a=>a.length>1?[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2]:a[0];
+  T.x+=mid(now)[0]-mid(before)[0];T.y+=mid(now)[1]-mid(before)[1];
+  if(now.length>1){const v=a=>[a[1][0]-a[0][0],a[1][1]-a[0][1]],p=v(before),n=v(now);
+    T.s*=Math.hypot(...n)/(Math.hypot(...p)||1);T.r+=Math.atan2(n[1],n[0])-Math.atan2(p[1],p[0])}
+  draw();
+};
+st.onpointerup=st.onpointercancel=e=>{if(P.delete(e.pointerId))save()};
+let saved=[];
+function addIdea(o){
+  let n=0;const steps=[],parts=[];
+  for(const s of o.steps){
+    const b=s.paths.map(d=>'<path d="'+d+'"/>').join(''),len=pieces(b).length;
+    steps.push([n+'-'+(n+len-1),s.text]);n+=len;parts.push(b)}
+  const body=parts.join('');plan[o.key]=steps;art.unshift({name:o.name+' · от ИИ',key:o.key,body,src:svg(body)});
+}
+try{saved=JSON.parse(localStorage.getItem('ideas'))||[];saved.forEach(addIdea)}catch(e){saved=[]}
+let making=false;
+async function makeIdea(wish){
+  if(!sample||making)return;making=true;$('ideaB').disabled=true;const out=$('ideaS');out.textContent='Рисую, это может занять минуту…';
+  try{
+    const r=await sample.json('Придумай контурный рисунок для срисовывания. Пожелание: '+JSON.stringify(wish||'на твой выбор')+'. Не копируй известных персонажей и логотипы. Холст 200x200, поля 10. От 4 до 8 этапов: от крупных форм к деталям. Линии задавай строками SVG path d, каждая начинается с M. Ответь только JSON: {"name":"название","steps":[{"text":"что рисуем, по-русски","paths":["M..."]}]}',{cache:false,modelTier:'complex'});
+    const steps=r.steps.map(s=>({text:String(s.text),paths:s.paths.filter(d=>/^M[MmLlHhVvCcSsQqTtAaZz0-9eE\s,.+-]*$/.test(d))})).filter(s=>s.paths.length);
+    if(!steps.length)throw 0;
+    const o={key:'idea'+Date.now(),name:String(r.name),steps};addIdea(o);saved=saved.concat(o).slice(-10);
+    try{localStorage.setItem('ideas',JSON.stringify(saved))}catch(e){}
+    out.textContent='';$('ideaQ').value='';tab='G';render();await open(art[0].src,o.key);$('stepB').onclick();
+  }catch(e){out.textContent=e&&e.code=='rate_limited'?'Слишком много запросов, попробуй позже.':'Не получилось придумать рисунок. Попробуй ещё раз.'}
+  making=false;$('ideaB').disabled=false;
+}
+$('idea').onsubmit=e=>{e.preventDefault();makeIdea($('ideaQ').value)};
+const lessons={};
+const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function lesson(text){
+  if(!sample||busy)return;busy=true;const log=$('log'),src=orig,k=key;
+  const out=document.createElement('div');out.textContent='\nСобираю урок по твоей картинке, подожди…';log.append(out);log.scrollTop=log.scrollHeight;
+  try{
+    if(!(await sample.limits()).images){out.textContent='\nЗдесь ИИ не видит картинки, поэтому урок по ней собрать не может.';busy=false;return}
+    const im=await load(view()),H=Math.round(1000*im.height/im.width);
+    const ideas=hist.filter(m=>m.role=='assistant').map(m=>m.content).join('\n')||'придумай сам, что добавить';
+    const r=await sample.json('Приложена картинка человека. Нарисуй поверх НЕЁ только дополнения из этих идей:\n'+ideas+'\nПожелание: '+JSON.stringify(text)+'\nКоординаты: ширина 1000, высота '+H+', начало в левом верхнем углу. Точно привяжи линии к объектам на картинке. Рисуй реалистично: соблюдай пропорции, перспективу и направление света на картинке, используй плавные кривые, не мультяшные фигуры. От 6 до 10 этапов: построение, основная форма, детали, фактура, тени штриховкой. В text каждого этапа дай короткий совет, как вести карандаш и где нажимать сильнее. Ответь только JSON: {"steps":[{"text":"что дорисовываем, по-русски","paths":["SVG path d"]}]}',{images:[await snap()],cache:false,modelTier:'complex'});
+    if(src!==orig){busy=false;return}
+    const base=auto(im),s=Math.min(1,700/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s);
+    const canvas=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
+    const[bg,b]=canvas();
+    if(base.length){b.drawImage(await load(base[base.length-1].src),0,0,w,h);b.globalCompositeOperation='source-in';b.fillStyle='#9aa6b8';b.fillRect(0,0,w,h);b.globalCompositeOperation='source-over'}
+    else{b.globalAlpha=.3;b.drawImage(im,0,0,w,h);b.globalAlpha=1}
+    const add=[];
+    for(const st of r.steps){
+      const[c,x]=canvas();x.drawImage(bg,0,0);
+      const stroke=(g,color)=>{g.save();g.scale(w/1000,w/1000);g.strokeStyle=color;g.lineWidth=3.5;g.lineCap=g.lineJoin='round';for(const d of st.paths)g.stroke(new Path2D(String(d)));g.restore()};
+      stroke(x,col);add.push({src:c.toDataURL(),text:'Добавляем: '+st.text});stroke(b,'#9aa6b8')}
+    if(!add.length)throw 0;
+    lessons[k]=base.concat(add);stepsOff();edged=false;$('edge').className='';$('lines').hidden=true;
+    frames=lessons[k];at=0;$('steps').hidden=false;$('stepB').className='on';$('ai').hidden=true;out.textContent='\nУрок готов.';show();
+  }catch(e){out.textContent='\nНе получилось собрать урок, попробуй ещё раз.'}
+  busy=false;
+}
+$('lessonB').onclick=()=>lesson('сделай поэтапный урок');
+async function picture(text){
+  busy=true;const log=$('log'),out=document.createElement('div');out.textContent='\nТы: '+text+'\nРисую…';log.append(out);log.scrollTop=log.scrollHeight;
+  try{
+    const r=await sample.json('Нарисуй цветную, как можно более реалистичную иллюстрацию по просьбе: '+JSON.stringify(text)+'. Предыдущие идеи: '+JSON.stringify(hist.slice(-4).map(m=>m.content))+'. Не копируй известных персонажей и логотипы. Холст 400x400, до 60 фигур, от фона к переднему плану. Ответь только JSON: {"shapes":[{"d":"SVG path d","fill":"#rrggbb"}]}',{cache:false,modelTier:'complex'});
+    const body=r.shapes.filter(s=>/^[MmLlHhVvCcSsQqTtAaZz0-9eE\s,.+-]*$/.test(s.d)&&/^#[0-9a-f]{6}$/i.test(s.fill)).map(s=>'<path d="'+s.d+'" fill="'+s.fill+'"/>').join('');
+    if(!body)throw 0;
+    const url='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="1000" height="1000">'+body+'</svg>');
+    const im=new Image();im.src=url;im.alt=text;im.style.cssText='display:block;width:100%;max-width:320px;border:1px solid var(--line)';
+    const b=document.createElement('button');b.textContent='Срисовать';b.onclick=()=>{$('ai').hidden=true;stopCam();open(url,'gen'+Date.now())};
+    out.textContent='\nТы: '+text+'\n';out.append(im,b);
+    await add(new Blob([decodeURIComponent(url.slice(url.indexOf(',')+1))],{type:'image/svg+xml'}),'От ИИ');
+  }catch(e){out.textContent='\nНе получилось нарисовать, попробуй ещё раз.'}
+  busy=false;log.scrollTop=log.scrollHeight;
+}
+render();
+</script>
+</body>
+</html>
